@@ -1,20 +1,22 @@
 pipeline {
     agent any
-
     stages {
         stage('Build') {
             steps {
-                echo 'Building the application...'
+                echo 'Building..'
+                // Tutaj mogą znaleźć się komendy budujące twoją aplikację, np. mvn clean install
             }
         }
         stage('Test') {
             steps {
-                echo 'Running tests...'
+                echo 'Testing..'
+                // Komendy uruchamiające testy, np. mvn test
             }
         }
         stage('Deploy') {
             steps {
-                echo 'Deploying the application...'
+                echo 'Deploying..'
+                // Skrypty do deploymentu aplikacji
             }
         }
     }
