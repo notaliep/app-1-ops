@@ -1,6 +1,18 @@
 pipeline {
     agent any
+
+    parameters {
+        string(name: 'GREETING', defaultValue: 'Hello', description: 'Greeting message')
+        choice(name: 'BRANCH', choices: ['main', 'develop', 'feature'], description: 'Branch to build')
+    }
+
     stages {
+        stage('Example') {
+            steps {
+                echo "Greeting: ${params.GREETING}"
+                echo "Branch: ${params.BRANCH}"
+            }
+        }
         stage('Build') {
             steps {
                 echo 'Building..'
