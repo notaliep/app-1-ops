@@ -4,6 +4,7 @@ pipeline {
     parameters {
         string(name: 'GREETING', defaultValue: 'Hello', description: 'Greeting message')
         choice(name: 'BRANCH', choices: ['main', 'develop', 'feature'], description: 'Branch to build')
+        booleanParam(name: 'DEPLOY', defaultValue: false, description: 'Run the Deploy stage?')
     }
 
     stages {
@@ -11,6 +12,7 @@ pipeline {
             steps {
                 echo "Greeting: ${params.GREETING}"
                 echo "Branch: ${params.BRANCH}"
+                echo "Deploy: ${params.DEPLOY}"
             }
         }
         stage('Build') {
@@ -26,6 +28,9 @@ pipeline {
             }
         }
         stage('Deploy') {
+            when {
+                expression { params.DEPLOY }
+            }
             steps {
                 echo 'Deploying..'
                 // Skrypty do deploymentu aplikacji
